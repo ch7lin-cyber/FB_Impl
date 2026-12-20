@@ -27,7 +27,7 @@ void IEC::DL_SSM_FB_LIB::DFB_myCtest::__Process(
   C_test_count = &C_test_count_;
 	// write your code here
 
-    OUT_C_TEST_t myCoutput = { 0,0,0};
+
 
     static int32_t outputpp =0;
 
@@ -38,16 +38,20 @@ void IEC::DL_SSM_FB_LIB::DFB_myCtest::__Process(
     }
     else if(*C_test_stage == 3)
     {
-        Heater_myAdaptiveControl(PV, SV ,(OUT_C_TEST_t*)&myCoutput);
+
+        Heater_myAdptiveControl(PV, SV , &pidOutput , &ff_pwm , &ff_offset ,&MV1);
       
         outputpp++;
-        *C_test_count = outputpp;      
-
+        *C_test_count = outputpp;
+        
+      //  MV1 = pidOutput + ff_pwm + ff_offset;
+/*
         ff_pwm = myCoutput.ff_pwm;
 	    ff_offset = myCoutput.ff_offset;
         error = myCoutput.error;
         pidOutput = myCoutput.pid_output;
         MV1 = myCoutput.output;
+        */
     }
 
 }
